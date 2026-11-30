@@ -1,8 +1,9 @@
 // 离线缓存：程序文件优先联网取最新（2.5 秒取不到就用缓存），图片直接用缓存
-const CACHE = "liftplan-v1";
+const CACHE = "liftplan-v2";
 importScripts("assets.js");
-const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./data.js", "./manifest.webmanifest",
-  "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png"];
+const SHELL = ["./", "./index.html", "./styles.css", "./data.js", "./manifest.webmanifest",
+  "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png",
+  "./js/1-base.js", "./js/2-state.js", "./js/3-train.js", "./js/4-diet.js", "./js/5-ui.js", "./js/6-home.js", "./js/7-workout.js", "./js/8-dietview.js", "./js/9-stats.js", "./js/10-history.js", "./js/11-me.js", "./js/12-timer.js", "./js/13-main.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.concat(self.ASSETS || []))));
