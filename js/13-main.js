@@ -29,6 +29,12 @@ const ACT = {
   'ex-info': el => showExInfo(el.dataset.key, el.dataset.code),
   'finish': () => finishWorkout(),
   'discard': () => { if (confirm('放弃这次训练？记录会被删除。')) discardWorkout(); },
+  'back-home': () => { ui.tab = 'home'; render(); window.scrollTo(0, 0); toast('训练还在进行中，点“继续”回来'); },
+  'cancel-workout': () => {
+    const done = S.current.entries.reduce((a, e) => a + e.sets.filter(x => x.done).length, 0);
+    if (done && !confirm(`已经打勾了 ${done} 组，取消后这些组不会保存。确定取消？`)) return;
+    discardWorkout(); toast('已取消，这次不会记录');
+  },
   'set-done': el => {
     const c = S.current, ei = +el.dataset.e, si = +el.dataset.s, e = c.entries[ei], st = e.sets[si];
     if (!st.done) {
@@ -75,6 +81,8 @@ const ACT = {
     save(); render(); toast('已保存');
   },
   'close-sheet': () => closeSheet(),
+  'supp': el => { const d = el.dataset.d, k = el.dataset.k; S.supps[d] = Object.assign({}, S.supps[d]); S.supps[d][k] = !S.supps[d][k]; afterSupp(d); },
+  'supp-all': el => { const d = el.dataset.d; S.supps[d] = Object.fromEntries(SUPP_LIST.map(([k]) => [k, true])); afterSupp(d); toast('👍 都吃了'); },
   'day': el => showDay(el.dataset.d),
   'del-session': el => { if (confirm('删除这次训练记录？')) { S.sessions = S.sessions.filter(s => s.id !== el.dataset.id); save(); closeSheet(); render(); } },
   'cal-prev': () => shiftMonth(-1), 'cal-next': () => shiftMonth(1),
@@ -128,6 +136,13 @@ const ACT = {
     if (sm) sm.textContent = `懒得记？快速打卡（${checkCount(d)}/6）`;
   },
 };
+function afterSupp(d) {
+  if (!Object.values(S.supps[d] || {}).some(Boolean)) delete S.supps[d];
+  save();
+  const box = $('#supp-sheet');
+  if (box) { if (suppLeft(d).length) box.innerHTML = suppCard(d, true); else { closeSheet(); } }
+  render();
+}
 function shiftMonth(n) {
   const [y, m] = ui.calMonth.split('-').map(Number), dt = new Date(y, m - 1 + n, 1);
   ui.calMonth = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}`; render();
@@ -137,7 +152,7 @@ document.addEventListener('click', ev => {
   const tabBtn = ev.target.closest('[data-tab]');
   if (tabBtn) { ui.tab = tabBtn.dataset.tab; if (ui.tab === 'diet') ui.dietDate = today(); closeSheet(); render(); window.scrollTo(0, 0); return; }
   if (ev.target.id === 'sheet-mask') { closeSheet(); return; }
-  if (ev.target.id === 'fab') { if (S.current) { ui.tab = 'workout'; render(); } else startWorkout(nextCode()); return; }
+  if (ev.target.id === 'fab') { if (S.current) { ui.tab = 'workout'; closeSheet(); render(); } else pickDay(); return; }
   const el = ev.target.closest('[data-act]');
   if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el);
 });

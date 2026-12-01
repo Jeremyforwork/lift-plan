@@ -167,3 +167,19 @@ body.has-timer main{padding-bottom:calc(190px + var(--safe-b))}
 .swapbtn{flex:none;align-self:center}
 #quick-checks{padding-top:4px}
 tr[data-act]{cursor:pointer}
+/* 补剂提醒 */
+.supp-card{background:#fff}
+.supp-card.big{background:linear-gradient(135deg,#f97316,#f59e0b);color:#fff;box-shadow:0 6px 20px rgba(249,115,22,.35)}
+.supp-card.big b{font-size:17px}
+.supp-grid{display:grid;gap:8px;margin:10px 0}
+.supp-btn{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:#f3f4f6;text-align:left;color:var(--text);font-size:15px}
+.supp-card.big .supp-btn{background:rgba(255,255,255,.95)}
+.supp-btn .si{font-size:26px;width:34px;text-align:center}
+.supp-btn .st{font-size:12.5px;color:var(--sub)}
+.supp-btn.on{background:#dcfce7!important}
+.supp-btn.on .st{color:#15803d}
+.supp-all{background:#111827}
+.supp-card:not(.big) .supp-all{background:var(--blue)}
+.supp-done{background:#f0fdf4;color:#166534;font-size:14px;padding:10px 14px}
+.done-head{text-align:center;margin:4px 0 6px}
+.dh-big{font-size:26px;font-weight:800}

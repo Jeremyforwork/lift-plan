@@ -18,7 +18,13 @@ function finishWorkout() {
   delete S.rest[c.date];
   if (c.phase.id === 'deload' && S.settings.forceDeload) S.settings.forceDeload = false;
   S.current = null; S.timer = null; save(); keepAwake(false);
-  ui.tab = 'home'; render(); toast('训练已保存 💪 记得练后蛋白粉 + 肌酸');
+  ui.tab = 'home'; render(); window.scrollTo(0, 0);
+  const mins = Math.round((c.finishedAt - c.startedAt) / 60000);
+  if (c.date === today() && suppLeft(c.date).length) {
+    openSheet(`<div class="done-head"><div class="dh-big">💪 训练完成</div><div class="sub">${esc(DAY[c.code].name)} · ${n} 组${mins > 0 && mins < 300 ? ` · ${mins} 分钟` : ''}</div></div>
+      <div id="supp-sheet">${suppCard(c.date, true)}</div><div class="sub" style="text-align:center">现在没空吃也没关系，首页会一直提醒，直到你点掉</div>`);
+    beep();
+  } else toast('训练已保存 💪');
 }
 function discardWorkout() { S.current = null; S.timer = null; save(); keepAwake(false); ui.tab = 'home'; render(); }
 function curPhase() { return S.current ? S.current.phase : nextPhase(); }
@@ -27,7 +33,9 @@ function viewWorkout() {
   const c = S.current;
   if (!c) { ui.tab = 'home'; return viewHome(); }
   const d = DAY[c.code];
-  let h = `<div class="wk-head"><div class="row between"><div><div class="sub">${esc(c.phase.name)} · <input type="date" value="${c.date}" data-bind="cur-date" style="padding:2px 6px"></div>
+  const doneN = c.entries.reduce((a, e) => a + e.sets.filter(x => x.done).length, 0);
+  let h = `<div class="wk-head"><div class="row between" style="margin-bottom:4px"><button class="btn sm gray" data-act="back-home">‹ 返回</button>
+    <button class="btn sm ${doneN ? 'gray' : 'red'}" data-act="cancel-workout">${doneN ? '取消训练' : '点错了，取消'}</button></div><div class="row between"><div><div class="sub">${esc(c.phase.name)} · <input type="date" value="${c.date}" data-bind="cur-date" style="padding:2px 6px"></div>
     <div class="next-title">${esc(d.name)}</div></div><button class="btn" data-act="finish">完成</button></div>
     <div class="sub">可以按任意顺序做，器械被占就点“换”</div></div>`;
   c.entries.forEach((e, ei) => {

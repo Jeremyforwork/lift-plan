@@ -1,7 +1,7 @@
 'use strict';
 // 数据：读取、升级旧版本、保存
 function fresh() {
-  return { v: 2, sessions: [], rest: {}, weights: {}, diet: {}, foods: [], current: null, timer: null,
+  return { v: 2, sessions: [], rest: {}, weights: {}, diet: {}, foods: [], supps: {}, current: null, timer: null,
     settings: { lastBackup: null, firstUse: today(), forceDeload: false, kcal: 2800, protein: 130 } };
 }
 
@@ -25,7 +25,7 @@ function migrate(s, raw) {
   }
   if (s.v !== 2) return null;
   const f = fresh();
-  ['sessions', 'rest', 'weights', 'diet', 'foods'].forEach(k => { if (s[k] == null) s[k] = f[k]; });
+  ['sessions', 'rest', 'weights', 'diet', 'foods', 'supps'].forEach(k => { if (s[k] == null) s[k] = f[k]; });
   s.settings = Object.assign(f.settings, s.settings || {});
   Object.keys(s.diet).forEach(d => { const r = s.diet[d]; if (!r.items) r.items = []; if (!r.checks) r.checks = {}; });
   return s;

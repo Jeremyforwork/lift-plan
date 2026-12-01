@@ -47,11 +47,13 @@ function viewHome() {
   } else if (S.rest[t]) {
     h += restCard(t);
   } else if (doneToday.length) {
+    h += suppLeft(t).length ? suppCard(t, true) : '';
     h += `<div class="card"><div class="sub">今天已完成</div><div class="next-title">✅ ${doneToday.map(s => esc(DAY[s.code].name)).join('、')}</div>
-      <div class="sub">记得练后蛋白粉 + 肌酸。下次：${esc(DAY[nextCode()].name)}</div></div>`;
+      <div class="sub">下次：${esc(DAY[nextCode()].name)}</div></div>`;
   } else {
     h += nextWorkoutCard(t);
   }
+  if (!(doneToday.length && suppLeft(t).length)) h += suppCard(t, false);
   // 体重
   const w = S.weights[t] || {}, wa = weekAvgs(), thisMon = mondayOf(t);
   const cur = wa.find(x => x.week === thisMon), prev = wa.filter(x => x.week < thisMon).pop();
@@ -77,6 +79,7 @@ function adviceBanner(adv) {
 function pickDay(date) {
   const nx = nextCode();
   openSheet(`<h2 style="margin-top:0">${date && date !== today() ? `补记 ${cn(date)} 的训练` : '选择这次练什么'}</h2>
+    ${(!date || date === today()) && finished().some(s => s.date === today()) ? `<div class="banner">今天已经练过 ${finished().filter(s => s.date === today()).map(s => esc(DAY[s.code].name)).join('、')}。不是要再练一次的话，点右上角 ✕ 关掉就行。</div>` : ''}
     <div class="sub" style="margin-bottom:8px">按顺序下一个是 <b>${esc(DAY[nx].name)}</b></div>
     ${P.DAYS.map(d => `<button class="card row" style="width:100%;text-align:left;margin:8px 0;border:${d.code === nx ? '2px solid #0a7cff' : '1px solid #e5e7eb'}" data-act="start" data-code="${d.code}" ${date ? `data-date="${date}"` : ''}>
       <span class="tag ${d.code}" style="width:42px;text-align:center;font-size:13px;padding:4px 0">${SHORT[d.code]}</span><span class="grow"><b>${esc(d.name)}</b><br><span class="sub">${esc(d.sub)}</span></span></button>`).join('')}`);

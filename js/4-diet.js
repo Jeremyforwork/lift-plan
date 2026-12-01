@@ -1,5 +1,20 @@
 'use strict';
 // 饮食与体重逻辑
+const SUPP_LIST = [['whey', '🥤', '蛋白粉', '1 勺，水冲小口慢喝'], ['creatine', '⚪', '肌酸', '5 g，可以放进蛋白粉里'], ['multi', '💊', '多维生素', '1 片，随餐吃']];
+function suppRec(d) { return S.supps[d] || {}; }
+function suppLeft(d) { const r = suppRec(d); return SUPP_LIST.filter(([k]) => !r[k]); }
+function suppButtons(d) {
+  const r = suppRec(d);
+  return SUPP_LIST.map(([k, ic, n, tip]) => `<button class="supp-btn ${r[k] ? 'on' : ''}" data-act="supp" data-d="${d}" data-k="${k}">
+    <span class="si">${r[k] ? '✅' : ic}</span><span class="grow"><b>${n}</b><br><span class="st">${r[k] ? '已吃' : tip}</span></span></button>`).join('');
+}
+function suppCard(d, big) {
+  const left = suppLeft(d);
+  if (!left.length) return `<div class="card supp-done">✅ 今天的蛋白粉、肌酸、多维生素都吃了</div>`;
+  return `<div class="card supp-card ${big ? 'big' : ''}"><div class="row between"><b>${big ? '🔔 练完了，现在吃这些' : '今日补剂'}</b><span>${SUPP_LIST.length - left.length} / ${SUPP_LIST.length}</span></div>
+    <div class="supp-grid">${suppButtons(d)}</div>
+    <button class="btn block supp-all" data-act="supp-all" data-d="${d}">全部吃了 ✓</button></div>`;
+}
 function ensureDiet(d) {
   if (!S.diet[d]) S.diet[d] = { checks: {}, items: [] };
   return S.diet[d];
