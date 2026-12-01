@@ -63,7 +63,7 @@ function suggestFor(key, part, item, ph) {
     const w = ex.inc ? roundTo(maxW * 0.9, 2.5) : maxW;
     return { w: maxW, up: false, text: `减载：${prev}。重量不变或减 10%（约 ${fmtW(w)} kg），轻松做完` };
   }
-  const planned = L.e.planned || ds.length;
+  const planned = (L.e.planned || ds.length) - (L.e.opt || 0);
   const allTop = ds.length >= planned && ds.every(x => (+x.w || 0) >= maxW && +x.r >= hi);
   if (allTop) {
     if (ex.inc) return { w: maxW + ex.inc, up: true, text: `${prev}，全部做满 ${hi} 次 → 这次加 ${ex.inc} kg` };
@@ -92,7 +92,7 @@ function makeEntry(item, key, ph) {
   const { n, rir } = planSets(item, ph);
   const sg = suggestFor(key, item.part, item, ph);
   return { slot: item.hist, slotKey: item.key, key, part: item.part, hist: histOf(key, item.part),
-    planned: n, rir, reps: item.reps, range: item.range, restSec: item.restSec, note: item.note,
+    opt: item.autoreg && n >= 3 && ph.id !== 'deload' ? 1 : 0, planned: n, rir, reps: item.reps, range: item.range, restSec: item.restSec, note: item.note,
     hint: sg.text, up: sg.up, sets: Array.from({ length: n }, () => ({ w: sg.w == null ? '' : sg.w, r: '', done: false })) };
 }
 // 计划外加的动作

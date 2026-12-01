@@ -183,3 +183,5 @@ tr[data-act]{cursor:pointer}
 .supp-done{background:#f0fdf4;color:#166534;font-size:14px;padding:10px 14px}
 .done-head{text-align:center;margin:4px 0 6px}
 .dh-big{font-size:26px;font-weight:800}
+.set.optset input{border-style:dashed}
+.set.optset .idx{font-size:11px;line-height:1.1;color:#b45309}

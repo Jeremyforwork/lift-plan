@@ -3,13 +3,13 @@
 const P = window.PLAN;
 const KEY = 'liftplan.v1';               // 存储位置不变，旧数据原地升级
 const BAK_V1 = 'liftplan.v1.bak-before-v2'; // 升级前的原始数据留底
-const VERSION = '2.1';
+const VERSION = '2.2';
 const SEQ = ['A', 'B', 'C', 'D', 'E'];
 const DAY = Object.fromEntries(P.DAYS.map(d => [d.code, d]));
 const SHORT = { A: '上A', B: '下A', C: '上B', D: '下B', E: '上C' };
 const CHECKS = [['b', '早餐：舒化奶 + 2 蛋'], ['l', '午餐：加饭 + 加蛋/肉'], ['ban', '路上一根香蕉'],
   ['whey', '练后蛋白粉 + 肌酸'], ['d', '晚餐：加饭 + 加蛋/肉'], ['n', '睡前舒化奶 / 酸奶']];
-const MUSCLES = ['胸', '背', '肩中束', '股四头', '腘绳', '三头', '二头', '小腿'];
+const MUSCLES = ['胸', '背', '肩中束', '后束', '股四头', '腘绳', '三头', '二头', '小腿'];
 const MISSED = [
   ['这周只去了 3 次', '接着顺序做，没做完的排到下周。每个部位每周仍能练到约 1.5 次'],
   ['这周只去了 2 次', '按顺序做下两个。训练量减到 1/3 也能基本保住肌肉（Bickel 2011）'],

@@ -51,7 +51,8 @@ function viewWorkout() {
       <button class="btn sm gray swapbtn" data-act="swap" data-e="${ei}">换</button></div>
       ${e.hint ? `<div class="hint ${e.up ? 'up' : ''}">${e.up ? '⬆️ ' : ''}${esc(e.hint)}</div>` : ''}
       <div class="sets"><div class="set-head"><span>组</span><span>${/pullup|chinup/.test(e.key) && e.key !== 'assist_pullup' ? '附加重量 kg' : '重量 kg'}</span><span>次数</span><span></span></div>
-      ${e.sets.map((st, si) => `<div class="set ${st.done ? 'done' : ''}"><span class="idx">${si + 1}</span>
+      ${e.opt ? `<div class="sub" style="margin:2px 0 4px">最后一组看状态：${esc(P.AUTOREG_RULE)}</div>` : ''}
+      ${e.sets.map((st, si) => `<div class="set ${st.done ? 'done' : ''} ${e.opt && si === e.sets.length - 1 ? 'optset' : ''}"><span class="idx">${e.opt && si === e.sets.length - 1 ? '看<br>状态' : si + 1}</span>
         <input inputmode="decimal" data-bind="w" data-e="${ei}" data-s="${si}" value="${st.w === '' ? '' : st.w}" placeholder="kg">
         <input inputmode="numeric" data-bind="r" data-e="${ei}" data-s="${si}" value="${st.r}" placeholder="${esc(e.reps.replace(/（.*）/, ''))}">
         <button class="ok" data-act="set-done" data-e="${ei}" data-s="${si}">✓</button></div>`).join('')}</div>
