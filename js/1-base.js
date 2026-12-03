@@ -3,7 +3,7 @@
 const P = window.PLAN;
 const KEY = 'liftplan.v1';               // 存储位置不变，旧数据原地升级
 const BAK_V1 = 'liftplan.v1.bak-before-v2'; // 升级前的原始数据留底
-const VERSION = '2.2';
+const VERSION = '2.3';
 const SEQ = ['A', 'B', 'C', 'D', 'E'];
 const DAY = Object.fromEntries(P.DAYS.map(d => [d.code, d]));
 const SHORT = { A: '上A', B: '下A', C: '上B', D: '下B', E: '上C' };
